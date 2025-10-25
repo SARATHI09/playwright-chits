@@ -17,6 +17,8 @@ export function generatedData() {
   const panNumber = "BHGFY0987J";
   let phoneStart = faker.helpers.arrayElement(['6', '7', '8', '9']);
   const mobile = phoneStart + faker.string.numeric(9);
+  const yesNoOptions = ['Yes', 'No'];
+  const randomRadio = yesNoOptions[Math.floor(Math.random() * yesNoOptions.length)];
   const statePincodeMap: Record<string, string> = {
     "Andhra Pradesh": "520001",
     "Telangana": "500001",
@@ -50,12 +52,14 @@ export function generatedData() {
     "Delhi": "110052"
   };
   return {
+    phoneStart,
     particulars,
     panNumber,
     mobile,
     name,
     address,
-    statePincodeMap
+    statePincodeMap,
+    randomRadio
   }
 
 

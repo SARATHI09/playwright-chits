@@ -59,10 +59,15 @@
         "organisationNature":"//p-dropdown[@formcontrolname='organisation']",
         "employementDetailsText":"Employment Details ",
         "closeicon":"//img[@alt='delete']",
-        "addSourceofIncome":"+ Add Source Of Income"
+        "addSourceofIncome":"+ Add Source Of Income",
+        "contractPeriod":"//input[@formcontrolname='contractedPeriod']",
+        "curEmpPerYear":"//input[@formcontrolname='curEmpPerYear']",
+        "curEmpPerMonth":"//input[@formcontrolname='curEmpPerMonth']",
+        "retirementCal":"//p-calendar[@formcontrolname='retirementDate']input"
 
 
-        
+
+                
 
 }
 }

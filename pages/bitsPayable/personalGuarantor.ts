@@ -1,10 +1,13 @@
 
 import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
-
+import { count } from "console";
+import moment from 'moment';
 export class personalGuarantorFlow {
   constructor(private page: Page, private selectors: Selectors) {
     this.selectors.individualSelectors
+   
+
   }
 
   async handlePersonalGuarantor(random) {
@@ -70,9 +73,10 @@ export class personalGuarantorFlow {
     // const selectedState = await this.page.getByRole('option').nth(stateOption).textContent();
     // await this.page.getByRole('option').nth(stateOption).click();
     await this.page.locator(this.selectors.individualSelectors.city).first().click();
-    const allCity = await this.page.getByRole('option').allTextContents();
-    const selectCity = allCity[Math.floor(Math.random() * allCity.length)];
-    this.page.getByRole('option', { name: selectCity }).click();
+    const allCity = await this.page.getByRole('option').count();
+    const selectCity = Math.floor(Math.random() * allCity);
+    const cityselected = await this.page.getByRole('option').nth(selectCity).textContent();
+    await this.page.getByRole('option').nth(selectCity).click();
     const state = selectedState ? selectedState.trim() : '';
     const pincode = statePincodeMap[state];
     await this.page.locator(this.selectors.individualSelectors.pinCode).first().fill(pincode);
@@ -82,28 +86,39 @@ export class personalGuarantorFlow {
     await this.surityTypes(random);
   }
   async surityTypes(random: any) {
+    const { randomRadio, phoneStart } = random;
     await this.page.getByRole('button', { name: this.selectors.individualSelectors.addSecurity }).click();
     const isSourceIncomeVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).isVisible().catch(() => true);
-    
-    if(isSourceIncomeVisible){
+
+    if (isSourceIncomeVisible) {
       await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).click();
       await this.page.locator(this.selectors.suritytypesSelectors.closeicon).click();
-      const isaddsourceincome =  await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).isVisible().catch(()=>true);
-      if(isaddsourceincome){
+      const isaddsourceincome = await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).isVisible().catch(() => true);
+      if (isaddsourceincome) {
         await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).click();
-         const isEmployementDetails = await this.page.getByText(this.selectors.suritytypesSelectors.employementDetailsText).isVisible().catch(()=>true);
-      if(isEmployementDetails){
-      await this.page.locator(this.selectors.suritytypesSelectors.organisationNature).click();
-      const jobNature =  await this.page.getByRole('option').allTextContents();
-      const randomJobNature = jobNature[Math.floor(Math.random()*jobNature.length)];
-      await this.page.getByRole('option',{name: randomJobNature}).click();
-      }else{
-        console.log("not employeement")
-      }
-      }else if(isaddsourceincome) {
+        const isEmployementDetails = await this.page.getByText(this.selectors.suritytypesSelectors.employementDetailsText).isVisible().catch(() => true);
+        if (isEmployementDetails) {
+          await this.page.locator(this.selectors.suritytypesSelectors.organisationNature).click();
+          const jobNature = await this.page.getByRole('option').allTextContents();
+          const randomJobNature = jobNature[Math.floor(Math.random() * jobNature.length)];
+          await this.page.getByRole('option', { name: randomJobNature }).click();
+          await this.page.getByRole('radio', { name: randomRadio }).click();
+          await this.page.locator(this.selectors.suritytypesSelectors.curEmpPerYear).fill(phoneStart);
+          await this.page.locator(this.selectors.suritytypesSelectors.curEmpPerMonth).fill(phoneStart);
+          if (randomRadio === 'Yes') {
+            console.log(phoneStart)
+            await this.page.locator(this.selectors.suritytypesSelectors.contractPeriod).fill(phoneStart);
+          }
+          const today = moment();
+          const fiveYearslater = today.add(5,'years');
+          await this.page.locator(this.selectors.suritytypesSelectors.retirementCal).fill(fiveYearslater.format('DD MMM YYYY'));
+
+        } else {
+          console.log("not employeement")
+        }
+      } else if (isaddsourceincome) {
         console.log("isaddsourceincome notVisible")
       }
-      
 
 
 
@@ -112,12 +127,13 @@ export class personalGuarantorFlow {
 
 
 
-    }else{
-     console.log("SourceIncome is Not Available")
-     const isPropertyEvidenceVisible = await this.page.getByRole('dialog').getByText (this.selectors.suritytypesSelectors.propertyText).isVisible().catch(() => true);
-      if(isPropertyEvidenceVisible){
+
+    } else {
+      console.log("SourceIncome is Not Available")
+      const isPropertyEvidenceVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.propertyText).isVisible().catch(() => true);
+      if (isPropertyEvidenceVisible) {
         console.log("Property Evidence is Availabe")
-      }else{
+      } else {
         console.log("Property Evidence is Not Available")
       }
     }
@@ -128,6 +144,6 @@ export class personalGuarantorFlow {
 
 
 
-     
+
 
 
