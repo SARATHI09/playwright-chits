@@ -1,0 +1,12 @@
+
+{
+    "login":{
+        "empId":"Enter Emp ID",
+        "password":"Enter Password",
+        "loginButton":"//button[normalize-space()='Login']",
+        "eyeicon":"//span[@class='eyeIcon']",
+        "logOut":"//div[@ptooltip='Logout']",
+        "logOutYes":"Yes",
+        "logOutNo":"No"
+    }
+}

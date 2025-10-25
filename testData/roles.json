@@ -1,0 +1,38 @@
+{
+  
+  "roles": {
+  "ba": "BA",
+  "bact": "BACT",
+  "bm": "BM",
+  "bpe": "BPE",
+  "bpin": "BPIN",
+  "ee": "EE",
+  "hld": "HLD",
+  "sfex": "SF-Ex",
+  "col1": "CO.L1",
+  "col2": "CO.L2",
+  "md": "MD",
+  "ca": "CA",
+  "cel1": "CE.L1",
+  "cel2": "CE.L2",
+  "coact": "CO-ACT",
+  "cobpe": "COBPE",
+  "bpl1": "BPL1",
+  "bpl2": "BPL2",
+  "bpl3": "BPL3",
+  "covp": "CO-VP",
+  "codev": "CO-DEV",
+  "vo": "VO",
+  "cold": "CO-LD",
+  "cosd": "CO-SD",
+  "cord": "CO-RD",
+  "cvd": "CVD",
+  "botact": "BOT-ACT",
+  "sfin": "SF-In",
+  "cosr": "COSR",
+  "cosrd": "COSRD",
+  "ag": "AG",
+  "do": "DO",
+  "ro": "RO"
+  }
+}
