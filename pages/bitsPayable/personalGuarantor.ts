@@ -1,0 +1,133 @@
+
+import { Page, expect } from "@playwright/test";
+import { Selectors } from "../../selectors/index";
+
+export class personalGuarantorFlow {
+  constructor(private page: Page, private selectors: Selectors) {
+    this.selectors.individualSelectors
+  }
+
+  async handlePersonalGuarantor(random) {
+    await this.page.getByRole('button', { name: this.selectors.suritiesPageSelectors.collectDocument }).click();
+    const isPgVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritiesPageSelectors.pg).isVisible().catch(() => true);
+    if (isPgVisible) {
+      await this.page.getByRole('dialog').getByText(this.selectors.suritiesPageSelectors.pg).click();
+      await this.individualMemberGuarantor(random);
+    } else {
+      await this.page.getByRole('dialog').locator(this.selectors.suritiesPageSelectors.close).click();
+      console.log("Personal Guarantor Not Available")
+    }
+  }
+  async individualMemberGuarantor(random: any) {
+    const { particular, panNumber, mobile, name, address, statePincodeMap } = random;
+    await this.page.locator(this.selectors.individualSelectors.particular).click();
+    await this.page.getByRole('listbox', { name: particular }).click();
+    await this.page.locator(this.selectors.individualSelectors.category).click();
+    const catOptions = await this.page.getByRole('option').allTextContents();
+    const categoryOption = catOptions[Math.floor(Math.random() * catOptions.length)];
+    await this.page.getByRole('option', { name: categoryOption }).click();
+    await this.page.locator(this.selectors.individualSelectors.subCategory).click();
+    const subOptions = await this.page.getByRole('option').count();
+    const subcategoryOption = Math.floor(Math.random() * subOptions);
+    const selectSubCategory = await this.page.getByRole('option').nth(subcategoryOption).textContent();
+    await this.page.getByRole('option').nth(subcategoryOption).click();
+    console.log(selectSubCategory)
+    const filePath = "fixtures/uploadFile/kartick suresh adhar.png";
+    await this.page.setInputFiles(this.selectors.chitPledgeSelectors.fileInput, filePath);
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.submit }).click();
+    await this.page.locator(this.selectors.individualSelectors.panNumber).fill(panNumber);
+    await this.page.locator(this.selectors.individualSelectors.maritalStatus).click();
+    const statusOptions = await this.page.getByRole('option').count();
+    const maritalStatusOption = Math.floor(Math.random() * statusOptions);
+    const selectMaritalStatus = await this.page.getByRole('option').nth(maritalStatusOption).textContent();
+    await this.page.getByRole('option').nth(maritalStatusOption).click();
+    await this.page.locator(this.selectors.individualSelectors.subscriberRelation).click();
+    const relationOptions = await this.page.getByRole('option').count();
+    const relationStatusOption = Math.floor(Math.random() * relationOptions);
+    const selectRelationStatus = await this.page.getByRole('option').nth(relationStatusOption).textContent();
+    await this.page.getByRole('option').nth(relationStatusOption).click();
+    await this.page.locator(this.selectors.individualSelectors.mobileNumber).fill(mobile);
+    await this.page.locator(this.selectors.individualSelectors.checkwhatsappNumber).click();
+    expect(this.page.locator(this.selectors.individualSelectors.whatsappNumber)).toHaveValue(mobile);
+    await this.page.locator(this.selectors.individualSelectors.communicationAddress).click();
+    const addressOptions = await this.page.getByRole('option').allTextContents();
+    const selectAddressOptions = addressOptions[Math.floor(Math.random() * (addressOptions.length))];
+    await this.page.getByRole('option', { name: selectAddressOptions }).click();
+    await this.page.locator(this.selectors.individualSelectors.languagePreferred).click();
+    const languageOptions = await this.page.getByRole('option').allTextContents();
+    const multipleLanguage = languageOptions.sort(() => 0.5 - Math.random()).slice(0, 3);
+    console.log(multipleLanguage)
+    for (const selectLanguage of multipleLanguage) {
+      await this.page.getByRole('option', { name: selectLanguage }).click();
+    }
+    await this.page.locator(this.selectors.individualSelectors.name).first().fill(name);
+    await this.page.locator(this.selectors.individualSelectors.address).first().fill(address);
+    await this.page.locator(this.selectors.individualSelectors.state).first().click();
+    const selectedState = await this.page.getByRole('option', { name: "Tamil Nadu" }).textContent();
+    await this.page.getByRole('option', { name: "Tamil Nadu" }).click();
+    // const stateCount = await this.page.getByRole('option').count();
+    // const stateOption = Math.floor(Math.random()*stateCount);
+    // const selectedState = await this.page.getByRole('option').nth(stateOption).textContent();
+    // await this.page.getByRole('option').nth(stateOption).click();
+    await this.page.locator(this.selectors.individualSelectors.city).first().click();
+    const allCity = await this.page.getByRole('option').allTextContents();
+    const selectCity = allCity[Math.floor(Math.random() * allCity.length)];
+    this.page.getByRole('option', { name: selectCity }).click();
+    const state = selectedState ? selectedState.trim() : '';
+    const pincode = statePincodeMap[state];
+    await this.page.locator(this.selectors.individualSelectors.pinCode).first().fill(pincode);
+    await this.page.locator(this.selectors.individualSelectors.checkPermenentAddress).click();
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
+    await this.surityTypes(random);
+  }
+  async surityTypes(random: any) {
+    await this.page.getByRole('button', { name: this.selectors.individualSelectors.addSecurity }).click();
+    const isSourceIncomeVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).isVisible().catch(() => true);
+    
+    if(isSourceIncomeVisible){
+      await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).click();
+      await this.page.locator(this.selectors.suritytypesSelectors.closeicon).click();
+      const isaddsourceincome =  await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).isVisible().catch(()=>true);
+      if(isaddsourceincome){
+        await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).click();
+         const isEmployementDetails = await this.page.getByText(this.selectors.suritytypesSelectors.employementDetailsText).isVisible().catch(()=>true);
+      if(isEmployementDetails){
+      await this.page.locator(this.selectors.suritytypesSelectors.organisationNature).click();
+      const jobNature =  await this.page.getByRole('option').allTextContents();
+      const randomJobNature = jobNature[Math.floor(Math.random()*jobNature.length)];
+      await this.page.getByRole('option',{name: randomJobNature}).click();
+      }else{
+        console.log("not employeement")
+      }
+      }else if(isaddsourceincome) {
+        console.log("isaddsourceincome notVisible")
+      }
+      
+
+
+
+
+
+
+
+
+    }else{
+     console.log("SourceIncome is Not Available")
+     const isPropertyEvidenceVisible = await this.page.getByRole('dialog').getByText (this.selectors.suritytypesSelectors.propertyText).isVisible().catch(() => true);
+      if(isPropertyEvidenceVisible){
+        console.log("Property Evidence is Availabe")
+      }else{
+        console.log("Property Evidence is Not Available")
+      }
+    }
+
+
+  }
+}
+
+
+
+     
+
+

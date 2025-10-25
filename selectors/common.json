@@ -7,6 +7,23 @@
         "eyeicon":"//span[@class='eyeIcon']",
         "logOut":"//div[@ptooltip='Logout']",
         "logOutYes":"Yes",
-        "logOutNo":"No"
+        "logOutNo":"No",
+        "type":"button",
+        "role":"role",
+        "save":"Save",
+        "button":"//button[@type='button']",
+        "submit":"Submit",
+        "savenext":"Save & Next",
+        "saveDraft":"Save Draft"
+       
+    },
+    "homePage":{
+        "homeSearch":"Search modules, features...",
+        "inSurities":"Sureties",
+        "home":"//div[@class='actionimage active']",
+        "surities":"//p[normalize-space()='Sureties']",
+        "cardBody":"//div[@class='card-body']",
+        "search":"//input[@placeholder='Search']"
+
     }
 }

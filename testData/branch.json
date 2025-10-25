@@ -1,7 +1,7 @@
 
 {
   "branches":{
-  "an": { "branchCode": "AN", "branchName": "ANNANAGAR" }, 
+  "an":{ "branchCode": "AN", "branchName": "ANNANAGAR" }, 
   "ak": { "branchCode": "AK", "branchName": "ANAKAPALLY" },
   "am": { "branchCode": "AM", "branchName": "AMALAPURAM" },
   "ap": { "branchCode": "AP", "branchName": "ANANTHAPUR" },

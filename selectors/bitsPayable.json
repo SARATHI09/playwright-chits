@@ -1,0 +1,68 @@
+{
+    "surities":{
+        
+        "collectDocument":"Collect Document",
+        "roleDialog":"dialog",
+        "chitPledge":"Chit Pledge",
+        "lic":"Life Insurance Policy",
+        "flSFD":"Future Liability Short Fall Deduction",
+        "bg":"Bank Guarantee",
+        "mcfSF":"MCF Security Amount",
+        "pg":"Personal Guarantor",
+        "property":"Property ",
+        "close":"//button[@aria-label='Close']"
+    },
+    "chitPledge":{
+        "selfChit":"Self Chit Pledge",
+        "thirdPartyChit":"3rd Party Chit Pledge",
+        "errorMessageChitPledge":"//div[@class='error-message']",
+        "chitDropdown":"//p-dropdown[@formcontrolname='chitRef']",
+        "ispleadgeApproval":"Net Investment Amount Alert",
+        "alreadyPledgedError":"alreadyPledgedError",
+        "fileInput":"//input[@type='file']",
+        "generatePDF":"Generate PDF "
+    },
+    "makeAdjustment":{
+        "isAdjustmentError":"Adjustment Not Done",
+        "makeAdjustmentButton":"Make Adjustment",
+        "attachDocument":"//span[normalize-space()='Attach Document']"
+        
+    },
+    "reAuction":{
+        "isReAuctionError":"Re Auction",
+        "errorTextReAction":"//p[@class='alert-content']"
+    },
+    "individual":{
+        "particular":"//p-dropdown[@formcontrolname='particularId']",
+        "category":"//p-dropdown[@formcontrolname='subCategory']",
+        "subCategory":"//p-dropdown[@formcontrolname='category']",
+        "uploadAadhar":"Upload front side of your Aadhar",
+        "panNumber":"//input[@formcontrolname='panNumber']",
+        "maritalStatus":"//p-dropdown[@formcontrolname='maritalStatusId']",
+        "subscriberRelation":"//p-dropdown[@formcontrolname='gRelationId']",
+        "mobileNumber":"//input[@formcontrolname='mobileNumber']",
+        "checkwhatsappNumber":"//p-checkbox[@formcontrolname='usePhoneNumber']",
+        "whatsappNumber":"//input[@formcontrolname='whatsappNumber']",
+        "communicationAddress":"//p-dropdown[@formcontrolname='addressType']",
+        "languagePreferred":"//p-multiselect[@formcontrolname='language']",
+        "name":"//input[@formcontrolname='name']",
+        "address":"//textarea[@formcontrolname='address']",
+        "state":"//p-dropdown[@formcontrolname='state']",
+        "pinCode":"//input[@formcontrolname='pincode']",
+        "city":"//p-dropdown[@formcontrolname='city']",
+        "checkPermenentAddress":"//p-checkbox[@formcontrolname='usePermanent']",
+        "addSecurity":"+ Add Security"
+    },
+    "surityTypes":{
+        "propertyText":"Property Evidence",
+        "sourceIncomeText":"Source of Income",
+        "organisationNature":"//p-dropdown[@formcontrolname='organisation']",
+        "employementDetailsText":"Employment Details ",
+        "closeicon":"//img[@alt='delete']",
+        "addSourceofIncome":"+ Add Source Of Income"
+
+
+        
+
+}
+}
