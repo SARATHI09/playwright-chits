@@ -19,6 +19,10 @@ export function generatedData() {
   const mobile = phoneStart + faker.string.numeric(9);
   const yesNoOptions = ['Yes', 'No'];
   const randomRadio = yesNoOptions[Math.floor(Math.random() * yesNoOptions.length)];
+    const basicPay = faker.number.int({ min: 200000, max: 800000 });
+  const dearnessAllowance = Math.floor(basicPay * faker.number.float({ min: 0.1, max: 0.3 }));
+  const deduction = faker.number.int({ min: 1000, max: 5000 });
+  const otherDeduction = faker.number.int({ min: 500, max: deduction - 200 }); 
   const statePincodeMap: Record<string, string> = {
     "Andhra Pradesh": "520001",
     "Telangana": "500001",
@@ -59,7 +63,11 @@ export function generatedData() {
     name,
     address,
     statePincodeMap,
-    randomRadio
+    randomRadio,
+    basicPay,
+    dearnessAllowance,
+    deduction,
+    otherDeduction
   }
 
 

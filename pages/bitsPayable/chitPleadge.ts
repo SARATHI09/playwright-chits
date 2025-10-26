@@ -1,16 +1,19 @@
 import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
 import { personalGuarantorFlow } from "../bitsPayable/personalGuarantor";
-
+import { customerInformationFlow } from "./customerInformation";
 export class ChitPledgePage {
   private personalguarantor;
+  private customerInformation;
   constructor(private page: Page, private selectors: Selectors) {
     this.selectors.loginSelectors
     this.selectors.homePageSelectors
     this.personalguarantor = new personalGuarantorFlow(page,selectors)
+    this.customerInformation = new customerInformationFlow(page,selectors)
   }
   async chitPledgeFlow(data,random) {
     await this.navigateToSurities(data);
+    await this.customerInformation.securityDetailsVerification();
     const isReAuction = await this.page.getByText(this.selectors.reAuctionSelectors.isReAuctionError).isVisible().catch(() => true);
     if (isReAuction) {
       const errorText = await this.page.locator(this.selectors.reAuctionSelectors.errorTextReAction).textContent();
@@ -18,6 +21,7 @@ export class ChitPledgePage {
       console.log(errorText)
     } else {
       await this.makeAdjustment();
+
       await this.personalguarantor.handlePersonalGuarantor(random);
       // await this.handleChitPledge({ selectNoRadio: Math.random() > 0.5 });
     }

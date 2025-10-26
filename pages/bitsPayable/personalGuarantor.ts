@@ -6,7 +6,7 @@ import moment from 'moment';
 export class personalGuarantorFlow {
   constructor(private page: Page, private selectors: Selectors) {
     this.selectors.individualSelectors
-   
+
 
   }
 
@@ -26,9 +26,10 @@ export class personalGuarantorFlow {
     await this.page.locator(this.selectors.individualSelectors.particular).click();
     await this.page.getByRole('listbox', { name: particular }).click();
     await this.page.locator(this.selectors.individualSelectors.category).click();
-    const catOptions = await this.page.getByRole('option').allTextContents();
-    const categoryOption = catOptions[Math.floor(Math.random() * catOptions.length)];
-    await this.page.getByRole('option', { name: categoryOption }).click();
+    // const catOptions = await this.page.getByRole('option').allTextContents();
+    // const categoryOption = catOptions[Math.floor(Math.random() * catOptions.length)];
+    // await this.page.getByRole('option', { name: categoryOption }).click();
+    await this.page.getByRole('option', { name: "Salaried" }).click();
     await this.page.locator(this.selectors.individualSelectors.subCategory).click();
     const subOptions = await this.page.getByRole('option').count();
     const subcategoryOption = Math.floor(Math.random() * subOptions);
@@ -86,7 +87,7 @@ export class personalGuarantorFlow {
     await this.surityTypes(random);
   }
   async surityTypes(random: any) {
-    const { randomRadio, phoneStart } = random;
+    const { randomRadio, phoneStart, statePincodeMap, address, basicPay, deduction, dearnessAllowance, otherDeduction } = random;
     await this.page.getByRole('button', { name: this.selectors.individualSelectors.addSecurity }).click();
     const isSourceIncomeVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).isVisible().catch(() => true);
 
@@ -109,25 +110,60 @@ export class personalGuarantorFlow {
             console.log(phoneStart)
             await this.page.locator(this.selectors.suritytypesSelectors.contractPeriod).fill(phoneStart);
           }
+          await this.page.locator(this.selectors.suritytypesSelectors.designation).click();
+          const designCount = await this.page.getByRole('option').count();
+          const designOption = Math.floor(Math.random() * designCount);
+          const selecteddesign = await this.page.getByRole('option').nth(designOption).textContent();
+          await this.page.getByRole('option').nth(designOption).click();
           const today = moment();
-          const fiveYearslater = today.add(5,'years');
-          await this.page.locator(this.selectors.suritytypesSelectors.retirementCal).fill(fiveYearslater.format('DD MMM YYYY'));
+          const fiveYearslater = today.add(5, 'years').format('DD MMM YYYY');
+          const retiredCal = await this.page.locator(this.selectors.suritytypesSelectors.retirementCal);
 
+          await retiredCal.click({ force: true });
+          await retiredCal.fill('');
+          await retiredCal.type(fiveYearslater, { delay: 100 });
+          await retiredCal.press("Tab");
+          await this.page.locator(this.selectors.individualSelectors.address).first().fill(address);
+          await this.page.locator(this.selectors.individualSelectors.state).first().click();
+          const selectedState = await this.page.getByRole('option', { name: "Tamil Nadu" }).textContent();
+          await this.page.getByRole('option', { name: "Tamil Nadu" }).click();
+          // const stateCount = await this.page.getByRole('option').count();
+          // const stateOption = Math.floor(Math.random()*stateCount);
+          // const selectedState = await this.page.getByRole('option').nth(stateOption).textContent();
+          // await this.page.getByRole('option').nth(stateOption).click();
+          await this.page.locator(this.selectors.individualSelectors.city).first().click();
+          const allCity = await this.page.getByRole('option').count();
+          const selectCity = Math.floor(Math.random() * allCity);
+          const cityselected = await this.page.getByRole('option').nth(selectCity).textContent();
+          await this.page.getByRole('option').nth(selectCity).click();
+          const state = selectedState ? selectedState.trim() : '';
+          const pincode = statePincodeMap[state];
+          await this.page.locator(this.selectors.individualSelectors.pinCode).first().fill(pincode);
+          const commonPay = await this.page.locator(this.selectors.suritytypesSelectors.consolidatedPay)
+          if (randomRadio === 'Yes') {
+            await commonPay.first().fill(basicPay.toString());
+          } else {
+            await commonPay.first().fill(basicPay.toString());
+            await commonPay.nth(1).fill(dearnessAllowance.toString());
+            await commonPay.nth(2).fill(otherDeduction.toString());
+            await commonPay.last().fill(deduction.toString());
+          }
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+        await this.uploadDocumentforEmp();
+        await this.page.getByText(this.selectors.suritytypesSelectors.incomeDetailsheader).click();
+        await this.page.getByText(this.selectors.suritytypesSelectors.documents).click();
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.save}).click({delay:1000});
+        await this.page.waitForLoadState();
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click();
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+        await this.uploadDocumentforEmp();
         } else {
           console.log("not employeement")
         }
       } else if (isaddsourceincome) {
         console.log("isaddsourceincome notVisible")
       }
-
-
-
-
-
-
-
-
-
     } else {
       console.log("SourceIncome is Not Available")
       const isPropertyEvidenceVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.propertyText).isVisible().catch(() => true);
@@ -137,8 +173,13 @@ export class personalGuarantorFlow {
         console.log("Property Evidence is Not Available")
       }
     }
-
-
+  }
+  async uploadDocumentforEmp(){
+    const filePath = "fixtures/uploadFile/profile1.png";
+    const uploadAll = await this.page.locator(this.selectors.chitPledgeSelectors.fileInput).all();
+    for(const upload of uploadAll){
+      await upload.setInputFiles(filePath);
+    }
   }
 }
 

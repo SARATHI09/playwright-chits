@@ -10,4 +10,5 @@ export class Selectors{
     reAuctionSelectors = bitsPayable.reAuction;
     individualSelectors = bitsPayable.individual;
     suritytypesSelectors =bitsPayable.surityTypes;
+    customerInformationSelectors = bitsPayable.customerInformation;
 }

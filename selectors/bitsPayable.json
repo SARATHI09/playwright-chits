@@ -10,7 +10,8 @@
         "mcfSF":"MCF Security Amount",
         "pg":"Personal Guarantor",
         "property":"Property ",
-        "close":"//button[@aria-label='Close']"
+        "close":"//button[@aria-label='Close']",
+        "securityDetails":"//p[normalize-space()='Security Details']"
     },
     "chitPledge":{
         "selfChit":"Self Chit Pledge",
@@ -63,11 +64,14 @@
         "contractPeriod":"//input[@formcontrolname='contractedPeriod']",
         "curEmpPerYear":"//input[@formcontrolname='curEmpPerYear']",
         "curEmpPerMonth":"//input[@formcontrolname='curEmpPerMonth']",
-        "retirementCal":"//p-calendar[@formcontrolname='retirementDate']input"
-
-
-
-                
-
-}
+        "retirementCal":"//p-calendar[@formcontrolname='retirementDate']//input",
+        "designation":"//p-dropdown[@formcontrolname='designation']",
+        "consolidatedPay":"//input[@role='spinbutton']",
+        "incomeDetailsheader":"Income Details",
+        "documents":"Documents"
+},
+    "customerInformation":{
+        "guarantorDetails":"//p[@normalize-space()='Guarantors']",
+        "deleteicon":"//img[@alt='deleteimg']"
+    }
 }
