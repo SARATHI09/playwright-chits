@@ -3,14 +3,19 @@ import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
 import { count } from "console";
 import moment from 'moment';
+import { CommonPage } from "../common/common";
+import { customerInformationFlow } from "./customerInformation";    
 export class personalGuarantorFlow {
+  private commonPage;
+  private customerInformation;
   constructor(private page: Page, private selectors: Selectors) {
     this.selectors.individualSelectors
-
+    this.commonPage = new CommonPage(this.page, this.selectors);
+    this.customerInformation = new customerInformationFlow(this.page, this.selectors);
 
   }
-
-  async handlePersonalGuarantor(random) {
+  async handlePersonalGuarantor(data:any,random:any) {
+    await this.customerInformation.navigateToSurities(data);
     await this.page.getByRole('button', { name: this.selectors.suritiesPageSelectors.collectDocument }).click();
     const isPgVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritiesPageSelectors.pg).isVisible().catch(() => true);
     if (isPgVisible) {
@@ -150,14 +155,13 @@ export class personalGuarantorFlow {
           }
         await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
         await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-        await this.uploadDocumentforEmp();
-        await this.page.getByText(this.selectors.suritytypesSelectors.incomeDetailsheader).click();
+        await this.commonPage.uploadDocumentforEmp();
         await this.page.getByText(this.selectors.suritytypesSelectors.documents).click();
         await this.page.getByRole('button', { name: this.selectors.loginSelectors.save}).click({delay:1000});
         await this.page.waitForLoadState();
-        await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click();
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({force:true});
         await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-        await this.uploadDocumentforEmp();
+        await this.commonPage.uploadDocumentforEmp();
         } else {
           console.log("not employeement")
         }
@@ -174,13 +178,7 @@ export class personalGuarantorFlow {
       }
     }
   }
-  async uploadDocumentforEmp(){
-    const filePath = "fixtures/uploadFile/profile1.png";
-    const uploadAll = await this.page.locator(this.selectors.chitPledgeSelectors.fileInput).all();
-    for(const upload of uploadAll){
-      await upload.setInputFiles(filePath);
-    }
-  }
+
 }
 
 

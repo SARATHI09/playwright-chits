@@ -11,9 +11,11 @@
         "pg":"Personal Guarantor",
         "property":"Property ",
         "close":"//button[@aria-label='Close']",
-        "securityDetails":"//p[normalize-space()='Security Details']"
+        "securityDetails":"//p[normalize-space()='Security Details']",
+        "futureLiability":"//div[@class='profile-head d-flex']//div[@class='chit-no d-flex ng-star-inserted'][1]//p[2]",
+        "imageDelete":"//img[@alt='close']"
     },
-    "chitPledge":{
+    "chitPledge":{ 
         "selfChit":"Self Chit Pledge",
         "thirdPartyChit":"3rd Party Chit Pledge",
         "errorMessageChitPledge":"//div[@class='error-message']",
@@ -28,6 +30,10 @@
         "makeAdjustmentButton":"Make Adjustment",
         "attachDocument":"//span[normalize-space()='Attach Document']"
         
+    },
+    "requiredDocuments":{
+        "requiredDocumentButton":"Required Documents",
+        "submitDocuments":"Submit Documents"
     },
     "reAuction":{
         "isReAuctionError":"Re Auction",
@@ -71,7 +77,7 @@
         "documents":"Documents"
 },
     "customerInformation":{
-        "guarantorDetails":"//p[@normalize-space()='Guarantors']",
+        "guarantorDetails":"//p[normalize-space()='Guarantors']",
         "deleteicon":"//img[@alt='deleteimg']"
     }
 }

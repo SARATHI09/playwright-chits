@@ -7,8 +7,10 @@ export class Selectors{
     suritiesPageSelectors = bitsPayable.surities;
     chitPledgeSelectors = bitsPayable.chitPledge;
     makeAdjustmentSelectors = bitsPayable.makeAdjustment;
+    requiredDocumentsSelectors = bitsPayable.requiredDocuments;
     reAuctionSelectors = bitsPayable.reAuction;
     individualSelectors = bitsPayable.individual;
     suritytypesSelectors =bitsPayable.surityTypes;
     customerInformationSelectors = bitsPayable.customerInformation;
+
 }
