@@ -3,12 +3,14 @@ import { Selectors } from "../../selectors/index";
 import { personalGuarantorFlow } from "./personalGuarantor";
 import { CommonPage } from "../common/common";
 export class customerInformationFlow {
-  private personalguarantor;
   private commonPage;
+  private customerInformation;
+  private personalGuarantor;
   constructor(private page: Page, private selectors: Selectors) {
     this.selectors.individualSelectors
-    this.personalguarantor = new personalGuarantorFlow(page, selectors);
     this.commonPage = new CommonPage(page, selectors);
+    this.customerInformation = new customerInformationFlow(page,selectors);
+    this.personalGuarantor = new personalGuarantorFlow(page,selectors)
   }
   async uploadRequiredDocuments(data) {
     await this.navigateToSurities(data);
@@ -27,6 +29,7 @@ export class customerInformationFlow {
     if (isReAuction) {
       const errorText = await this.page.locator(this.selectors.reAuctionSelectors.errorTextReAction).textContent();
       console.log("Re-Auction")
+      console.log(errorText)
     } else {
       await this.makeAdjustment();
     }
@@ -42,9 +45,9 @@ export class customerInformationFlow {
     const futureLiabilityAmount = await this.page.locator(this.selectors.suritiesPageSelectors.futureLiability).textContent();
     console.log("Future Liability Amount is :", futureLiabilityAmount);
   }
-  async securityDetailsVerification() {
-
-    await this.page.locator(this.selectors.suritiesPageSelectors.securityDetails).click();
+  async securityDetailsVerification(data:any) {
+    await this.navigateToSurities(data)
+    await this.page.locator(this.selectors.customerInformationSelectors.securityDetails).click();
     const gurantor = await this.page.locator(this.selectors.customerInformationSelectors.guarantorDetails).isVisible().catch(() => true);
     if (gurantor) {
       const isdeleteVisible = await this.page.locator(this.selectors.customerInformationSelectors.deleteicon).isVisible().catch(() => true);
@@ -60,7 +63,6 @@ export class customerInformationFlow {
     } else {
       console.log("Gurantor Details are not visible");
     }
-
   }
   async requiredDocuments() {
     await this.page.getByRole('button', { name: this.selectors.requiredDocumentsSelectors.requiredDocumentButton }).click();
@@ -87,4 +89,16 @@ export class customerInformationFlow {
       console.log("Make Adjustment Already Done");
     }
   }
+  async basicDetails(data:any,random:any){
+    await this.navigateToSurities(data);
+    await this.page.locator(this.selectors.customerInformationSelectors.securityDetails).click();
+    const basicDetailsText =  await this.page.locator(this.selectors.customerInformationSelectors.basicDetails).isVisible().catch(()=>true);
+    if(basicDetailsText){
+      await this.page.locator(this.selectors.customerInformationSelectors.tableSecuriyDetails).nth(0).locator(this.selectors.customerInformationSelectors.editimage).click(); 
+      await this.personalGuarantor.individualMemberGuarantor(random,false,true);
+    }else{
+      console.log("Basic Details Not Visible");
+    }
+  }
+  
 }

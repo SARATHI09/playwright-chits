@@ -3,12 +3,10 @@ import { Selectors } from "../../selectors/index";
 import { personalGuarantorFlow } from "../bitsPayable/personalGuarantor";
 import { customerInformationFlow } from "./customerInformation";
 export class ChitPledgePage {
-  private personalguarantor;
   private customerInformation;
   constructor(private page: Page, private selectors: Selectors) {
     this.selectors.loginSelectors
     this.selectors.homePageSelectors
-    this.personalguarantor = new personalGuarantorFlow(page,selectors)
     this.customerInformation = new customerInformationFlow(page,selectors)
   }
   async chitPledgeFlow(data) {
@@ -24,7 +22,7 @@ export class ChitPledgePage {
 
  
   async handleChitPledge(optionType: { selectNoRadio: boolean }) {
-;    await this.page.getByRole('button', { name: this.selectors.suritiesPageSelectors.collectDocument }).click();
+    await this.page.getByRole('button', { name: this.selectors.suritiesPageSelectors.collectDocument }).click();
     await this.page.getByRole('dialog').getByText(this.selectors.suritiesPageSelectors.chitPledge).click();
     if (optionType?.selectNoRadio) {
       await this.page.getByRole('radio', { name: this.selectors.chitPledgeSelectors.selfChit }).check();

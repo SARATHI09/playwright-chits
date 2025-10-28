@@ -11,9 +11,9 @@
         "pg":"Personal Guarantor",
         "property":"Property ",
         "close":"//button[@aria-label='Close']",
-        "securityDetails":"//p[normalize-space()='Security Details']",
         "futureLiability":"//div[@class='profile-head d-flex']//div[@class='chit-no d-flex ng-star-inserted'][1]//p[2]",
         "imageDelete":"//img[@alt='close']"
+  
     },
     "chitPledge":{ 
         "selfChit":"Self Chit Pledge",
@@ -72,12 +72,18 @@
         "curEmpPerMonth":"//input[@formcontrolname='curEmpPerMonth']",
         "retirementCal":"//p-calendar[@formcontrolname='retirementDate']//input",
         "designation":"//p-dropdown[@formcontrolname='designation']",
+        "otherDesignation":"//input[@formcontrolname='otherDesignationName']",
         "consolidatedPay":"//input[@role='spinbutton']",
         "incomeDetailsheader":"Income Details",
         "documents":"Documents"
 },
     "customerInformation":{
+        "securityDetails":"//p[normalize-space()='Security Details']",
         "guarantorDetails":"//p[normalize-space()='Guarantors']",
-        "deleteicon":"//img[@alt='deleteimg']"
+        "deleteicon":"//img[@alt='deleteimg']",
+        "basicDetails":"//p[normalize-space()='Basic Details']",
+        "tableSecuriyDetails":"//div[@class='table1']",
+        "editimage":"//img[@alt='editimg']"
+
     }
 }
