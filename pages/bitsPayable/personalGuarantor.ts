@@ -3,18 +3,18 @@ import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
 import { count } from "console";
 import moment from 'moment';
-import { CommonPage } from "../common/common";
-import { customerInformationFlow } from "./customerInformation";    
+import { commomPage } from "../common/common";
+import { customerInformationFlow } from "./customerInformation";
 export class personalGuarantorFlow {
-  private commonPage;
+  private commompage;
   private customerInformation;
   constructor(private page: Page, private selectors: Selectors) {
     this.selectors.individualSelectors
-    this.commonPage = new CommonPage(this.page, this.selectors);
+    this.commompage = new commompage(this.page, this.selectors);
     this.customerInformation = new customerInformationFlow(this.page, this.selectors);
 
   }
-  async handlePersonalGuarantor(data:any,random:any) {
+  async handlePersonalGuarantor(data: any, random: any) {
     await this.customerInformation.navigateToSurities(data);
     await this.page.getByRole('button', { name: this.selectors.suritiesPageSelectors.collectDocument }).click();
     const isPgVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritiesPageSelectors.pg).isVisible().catch(() => true);
@@ -26,8 +26,8 @@ export class personalGuarantorFlow {
       console.log("Personal Guarantor Not Available")
     }
   }
-  async individualMemberGuarantor(random: any, Aadhar :boolean =true,surity : boolean = true) {
-    const { particular, panNumber, mobile, name, address, statePincodeMap,accountNumber,ifscCode } = random;
+  async individualMemberGuarantor(random: any, Aadhar: boolean = true, surity: boolean = true) {
+    const { particular, panNumber, mobile, name, address, statePincodeMap, accountNumber, ifscCode } = random;
     await this.page.locator(this.selectors.individualSelectors.particular).click();
     await this.page.getByRole('listbox', { name: particular }).click();
     await this.page.locator(this.selectors.individualSelectors.category).click();
@@ -41,8 +41,8 @@ export class personalGuarantorFlow {
     const selectSubCategory = await this.page.getByRole('option').nth(subcategoryOption).textContent();
     await this.page.getByRole('option').nth(subcategoryOption).click();
     console.log(selectSubCategory)
-    if(Aadhar){
-      await this.commonPage.uploadAadhaarforSubs();
+    if (Aadhar) {
+      await this.commompage.uploadAadhaarforSubs();
     }
     await this.page.getByRole('button', { name: this.selectors.loginSelectors.submit }).click();
     await this.page.locator(this.selectors.individualSelectors.panNumber).fill(panNumber);
@@ -87,21 +87,21 @@ export class personalGuarantorFlow {
     const state = selectedState ? selectedState.trim() : '';
     const pincode = statePincodeMap[state];
     await this.page.locator(this.selectors.individualSelectors.pinCode).first().fill(pincode);
-    const isVisibleBankDetails = await this.page.getByText(this.selectors.homePageSelectors.bankDetails).isVisible().catch(()=>true);
-    if(isVisibleBankDetails){
+    const isVisibleBankDetails = await this.page.getByText(this.selectors.homePageSelectors.bankDetails).isVisible().catch(() => true);
+    if (isVisibleBankDetails) {
       await this.page.locator(this.selectors.homePageSelectors.accountNumber).fill(accountNumber);
       await this.page.locator(this.selectors.homePageSelectors.confirmAccountNumber).fill(accountNumber);
       await this.page.locator(this.selectors.homePageSelectors.ifscCode).fill(ifscCode);
     }
-    await this.page.locator(this.selectors.individualSelectors.checkPermenentAddress).click(); 
+    await this.page.locator(this.selectors.individualSelectors.checkPermenentAddress).click();
     await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
     await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
-    if(surity){
-    await this.surityTypes(random);
+    if (surity) {
+      await this.surityTypes(random);
     }
   }
   async surityTypes(random: any) {
-    const { randomRadio, phoneStart, statePincodeMap, address, basicPay, deduction, dearnessAllowance, otherDeduction ,name} = random;
+    const { randomRadio, phoneStart, statePincodeMap, address, basicPay, deduction, dearnessAllowance, otherDeduction, name } = random;
     await this.page.getByRole('button', { name: this.selectors.individualSelectors.addSecurity }).click();
     const isSourceIncomeVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).isVisible().catch(() => true);
 
@@ -129,7 +129,7 @@ export class personalGuarantorFlow {
           const designOption = Math.floor(Math.random() * designCount);
           const selecteddesign = await this.page.getByRole('option').nth(designOption).textContent();
           await this.page.getByRole('option').nth(designOption).click();
-          if(selecteddesign?.trim() === "Others") {
+          if (selecteddesign?.trim() === "Others") {
             await this.page.locator(this.selectors.suritytypesSelectors.otherDesignation).fill(name)
           }
           const today = moment();
@@ -165,18 +165,18 @@ export class personalGuarantorFlow {
             await commonPay.nth(2).fill(otherDeduction.toString());
             await commonPay.last().fill(deduction.toString());
           }
-        await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
-        await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-        await this.commonPage.uploadDocumentforEmp();
-        // await this.page.getByText(this.selectors.suritytypesSelectors.documents).click();
-        await this.page.getByRole('button', { name: this.selectors.loginSelectors.save}).click({delay:1000});
-        await this.page.waitForLoadState();
-        await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({force:true});
-        await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-        await this.commonPage.uploadDocumentforEmp();
-        await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-        await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({force:true});
-        
+          await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
+          await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+          await this.commompage.uploadDocumentforEmp();
+          // await this.page.getByText(this.selectors.suritytypesSelectors.documents).click();
+          await this.page.getByRole('button', { name: this.selectors.loginSelectors.save }).click({ delay: 1000 });
+          await this.page.waitForLoadState();
+          await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
+          await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+          await this.commompage.uploadDocumentforEmp();
+          await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+          await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
+
         } else {
           console.log("not employeement")
         }

@@ -2,6 +2,7 @@ import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
 import { personalGuarantorFlow } from "./personalGuarantor";
 import { CommonPage } from "../common/common";
+import moment from "moment";
 export class customerInformationFlow {
   private commonPage;
   private customerInformation;
@@ -9,8 +10,8 @@ export class customerInformationFlow {
   constructor(private page: Page, private selectors: Selectors) {
     this.selectors.individualSelectors
     this.commonPage = new CommonPage(page, selectors);
-    this.customerInformation = new customerInformationFlow(page,selectors);
-    this.personalGuarantor = new personalGuarantorFlow(page,selectors)
+    this.customerInformation = new customerInformationFlow(page, selectors);
+    this.personalGuarantor = new personalGuarantorFlow(page, selectors)
   }
   async uploadRequiredDocuments(data) {
     await this.navigateToSurities(data);
@@ -45,7 +46,7 @@ export class customerInformationFlow {
     const futureLiabilityAmount = await this.page.locator(this.selectors.suritiesPageSelectors.futureLiability).textContent();
     console.log("Future Liability Amount is :", futureLiabilityAmount);
   }
-  async securityDetailsVerification(data:any) {
+  async securityDetailsVerification(data: any) {
     await this.navigateToSurities(data)
     await this.page.locator(this.selectors.customerInformationSelectors.securityDetails).click();
     const gurantor = await this.page.locator(this.selectors.customerInformationSelectors.guarantorDetails).isVisible().catch(() => true);
@@ -89,16 +90,16 @@ export class customerInformationFlow {
       console.log("Make Adjustment Already Done");
     }
   }
-  async basicDetails(data:any,random:any){
+  async basicDetails(data: any, random: any) {
     await this.navigateToSurities(data);
     await this.page.locator(this.selectors.customerInformationSelectors.securityDetails).click();
-    const basicDetailsText =  await this.page.locator(this.selectors.customerInformationSelectors.basicDetails).isVisible().catch(()=>true);
-    if(basicDetailsText){
-      await this.page.locator(this.selectors.customerInformationSelectors.tableSecuriyDetails).nth(0).locator(this.selectors.customerInformationSelectors.editimage).click(); 
-      await this.personalGuarantor.individualMemberGuarantor(random,false,true);
-    }else{
+    const basicDetailsText = await this.page.locator(this.selectors.customerInformationSelectors.basicDetails).isVisible().catch(() => true);
+    if (basicDetailsText) {
+      await this.page.locator(this.selectors.customerInformationSelectors.tableSecuriyDetails).nth(0).locator(this.selectors.customerInformationSelectors.editimage).click();
+      await this.personalGuarantor.individualMemberGuarantor(random, false, true);
+    } else {
       console.log("Basic Details Not Visible");
     }
   }
-  
+
 }
