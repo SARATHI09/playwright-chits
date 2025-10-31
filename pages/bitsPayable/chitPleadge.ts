@@ -1,13 +1,13 @@
 import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
-import { personalGuarantorFlow } from "../bitsPayable/personalGuarantor";
-import { customerInformationFlow } from "./customerInformation";
+import { PersonalGuarantorPage} from "../bitsPayable/personalGuarantor";
+import { CustomerInformationFlow } from "./customerInformation";
+import { CommonPage} from "../common/common";
+
 export class ChitPledgePage {
-  private customerInformation;
-  constructor(private page: Page, private selectors: Selectors) {
+  constructor(private page: Page, private selectors: Selectors,private personalGuarantor: PersonalGuarantorPage,private commonpage: CommonPage,private customerInformation: CustomerInformationFlow) {
     this.selectors.loginSelectors
     this.selectors.homePageSelectors
-    this.customerInformation = new customerInformationFlow(page,selectors)
   }
   async chitPledgeFlow(data) {
     await this.customerInformation.navigateToSurities(data);

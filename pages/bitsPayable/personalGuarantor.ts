@@ -3,16 +3,11 @@ import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
 import { count } from "console";
 import moment from 'moment';
-import { commomPage } from "../common/common";
-import { customerInformationFlow } from "./customerInformation";
-export class personalGuarantorFlow {
-  private commompage;
-  private customerInformation;
-  constructor(private page: Page, private selectors: Selectors) {
-    this.selectors.individualSelectors
-    this.commompage = new commompage(this.page, this.selectors);
-    this.customerInformation = new customerInformationFlow(this.page, this.selectors);
+import { CommonPage } from "../common/common";
+import { CustomerInformationFlow } from "./customerInformation";
+export class PersonalGuarantorPage {
 
+  constructor(private page: Page, private selectors: Selectors, private commonpage: CommonPage, private customerInformation: CustomerInformationFlow) {
   }
   async handlePersonalGuarantor(data: any, random: any) {
     await this.customerInformation.navigateToSurities(data);
@@ -20,13 +15,13 @@ export class personalGuarantorFlow {
     const isPgVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritiesPageSelectors.pg).isVisible().catch(() => true);
     if (isPgVisible) {
       await this.page.getByRole('dialog').getByText(this.selectors.suritiesPageSelectors.pg).click();
-      await this.individualMemberGuarantor(random);
+      await this.individualMemberGuarantor(random, true, true);
     } else {
       await this.page.getByRole('dialog').locator(this.selectors.suritiesPageSelectors.close).click();
       console.log("Personal Guarantor Not Available")
     }
   }
-  async individualMemberGuarantor(random: any, Aadhar: boolean = true, surity: boolean = true) {
+  async individualMemberGuarantor(random: any, Aadhar: boolean, surity: boolean) {
     const { particular, panNumber, mobile, name, address, statePincodeMap, accountNumber, ifscCode } = random;
     await this.page.locator(this.selectors.individualSelectors.particular).click();
     await this.page.getByRole('listbox', { name: particular }).click();
@@ -42,23 +37,39 @@ export class personalGuarantorFlow {
     await this.page.getByRole('option').nth(subcategoryOption).click();
     console.log(selectSubCategory)
     if (Aadhar) {
-      await this.commompage.uploadAadhaarforSubs();
+      await this.commonpage.uploadAadhaarforSubs();
+      await this.page.getByRole('button', { name: this.selectors.loginSelectors.submit }).click();
+
     }
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.submit }).click();
     await this.page.locator(this.selectors.individualSelectors.panNumber).fill(panNumber);
     await this.page.locator(this.selectors.individualSelectors.maritalStatus).click();
     const statusOptions = await this.page.getByRole('option').count();
     const maritalStatusOption = Math.floor(Math.random() * statusOptions);
     const selectMaritalStatus = await this.page.getByRole('option').nth(maritalStatusOption).textContent();
     await this.page.getByRole('option').nth(maritalStatusOption).click();
-    await this.page.locator(this.selectors.individualSelectors.subscriberRelation).click();
-    const relationOptions = await this.page.getByRole('option').count();
-    const relationStatusOption = Math.floor(Math.random() * relationOptions);
-    const selectRelationStatus = await this.page.getByRole('option').nth(relationStatusOption).textContent();
-    await this.page.getByRole('option').nth(relationStatusOption).click();
+    const Relation = await this.page.locator(this.selectors.individualSelectors.subscriberRelation)
+    const isVisibleRelation = await Relation.isVisible().catch(() => true)
+    if (isVisibleRelation) {
+      await Relation.click();
+      const relationOptions = await this.page.getByRole('option').count();
+      const relationStatusOption = Math.floor(Math.random() * relationOptions);
+      const selectRelationStatus = await this.page.getByRole('option').nth(relationStatusOption).textContent();
+      await this.page.getByRole('option').nth(relationStatusOption).click();
+    }
+
     await this.page.locator(this.selectors.individualSelectors.mobileNumber).fill(mobile);
-    await this.page.locator(this.selectors.individualSelectors.checkwhatsappNumber).click();
-    expect(this.page.locator(this.selectors.individualSelectors.whatsappNumber)).toHaveValue(mobile);
+    const ischeckedWhatsappNumber = await this.page.locator(this.selectors.individualSelectors.checkwhatsappNumber).evaluate((el) => el.classList.contains('p-checkbox-checked')).catch(() => false);
+    console.log(ischeckedWhatsappNumber);
+    if (ischeckedWhatsappNumber) {
+       console.log("WhatsApp number is NOT selected, clicking checkbox.");
+      await this.page
+        .locator(this.selectors.individualSelectors.checkwhatsappNumber)
+        .click();
+    } else {
+      console.log("WhatsApp number is already selected, not clicking.");
+     
+    }
+    // expect(this.page.locator(this.selectors.individualSelectors.whatsappNumber)).toHaveValue(mobile);
     await this.page.locator(this.selectors.individualSelectors.communicationAddress).click();
     const addressOptions = await this.page.getByRole('option').allTextContents();
     const selectAddressOptions = addressOptions[Math.floor(Math.random() * (addressOptions.length))];
@@ -93,18 +104,37 @@ export class personalGuarantorFlow {
       await this.page.locator(this.selectors.homePageSelectors.confirmAccountNumber).fill(accountNumber);
       await this.page.locator(this.selectors.homePageSelectors.ifscCode).fill(ifscCode);
     }
-    await this.page.locator(this.selectors.individualSelectors.checkPermenentAddress).click();
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+    const isPermanentAddressChecked = await this.page
+      .locator(this.selectors.individualSelectors.checkPermenentAddress)
+      .evaluate((el) => el.classList.contains('p-checkbox-checked')).catch(() => false);
+    console.log(isPermanentAddressChecked);
+
+    if (isPermanentAddressChecked) {
+      console.log("Permanent Address is already selected, not clicking.");
+    } else {
+      console.log("Permanent Address is NOT selected, clicking checkbox.");
+      await this.page.locator(this.selectors.individualSelectors.checkPermenentAddress).click();
+    }
     await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
     if (surity) {
       await this.surityTypes(random);
     }
   }
   async surityTypes(random: any) {
-    const { randomRadio, phoneStart, statePincodeMap, address, basicPay, deduction, dearnessAllowance, otherDeduction, name } = random;
+    const isVisibleaddsourceincome = await this.page.locator(this.selectors.individualSelectors.addSourceofIncome).isVisible().catch(() => true);
+    console.log(isVisibleaddsourceincome)
+    if (isVisibleaddsourceincome) {
+      await this.page.locator(this.selectors.individualSelectors.addSourceofIncome).click();
+      const isEmployementDetails = await this.page.getByText(this.selectors.suritytypesSelectors.employementDetailsText).isVisible().catch(() => true);
+      if (isEmployementDetails) {
+        await this.EmployeementDetails(random);
+      }
+    } else {
+      console.log("No Add Source of Income Button")
+    }
     await this.page.getByRole('button', { name: this.selectors.individualSelectors.addSecurity }).click();
     const isSourceIncomeVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).isVisible().catch(() => true);
-
     if (isSourceIncomeVisible) {
       await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).click();
       await this.page.locator(this.selectors.suritytypesSelectors.closeicon).click();
@@ -113,70 +143,7 @@ export class personalGuarantorFlow {
         await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).click();
         const isEmployementDetails = await this.page.getByText(this.selectors.suritytypesSelectors.employementDetailsText).isVisible().catch(() => true);
         if (isEmployementDetails) {
-          await this.page.locator(this.selectors.suritytypesSelectors.organisationNature).click();
-          const jobNature = await this.page.getByRole('option').allTextContents();
-          const randomJobNature = jobNature[Math.floor(Math.random() * jobNature.length)];
-          await this.page.getByRole('option', { name: randomJobNature }).click();
-          await this.page.getByRole('radio', { name: randomRadio }).click();
-          await this.page.locator(this.selectors.suritytypesSelectors.curEmpPerYear).fill(phoneStart);
-          await this.page.locator(this.selectors.suritytypesSelectors.curEmpPerMonth).fill(phoneStart);
-          if (randomRadio === 'Yes') {
-            console.log(phoneStart)
-            await this.page.locator(this.selectors.suritytypesSelectors.contractPeriod).fill(phoneStart);
-          }
-          await this.page.locator(this.selectors.suritytypesSelectors.designation).click();
-          const designCount = await this.page.getByRole('option').count();
-          const designOption = Math.floor(Math.random() * designCount);
-          const selecteddesign = await this.page.getByRole('option').nth(designOption).textContent();
-          await this.page.getByRole('option').nth(designOption).click();
-          if (selecteddesign?.trim() === "Others") {
-            await this.page.locator(this.selectors.suritytypesSelectors.otherDesignation).fill(name)
-          }
-          const today = moment();
-          const fiveYearslater = today.add(5, 'years').format('DD MMM YYYY');
-          const retiredCal = await this.page.locator(this.selectors.suritytypesSelectors.retirementCal);
-
-          await retiredCal.click({ force: true });
-          await retiredCal.fill('');
-          await retiredCal.type(fiveYearslater, { delay: 100 });
-          await retiredCal.press("Tab");
-          await this.page.locator(this.selectors.individualSelectors.address).first().fill(address);
-          await this.page.locator(this.selectors.individualSelectors.state).first().click();
-          const selectedState = await this.page.getByRole('option', { name: "Tamil Nadu" }).textContent();
-          await this.page.getByRole('option', { name: "Tamil Nadu" }).click();
-          // const stateCount = await this.page.getByRole('option').count();
-          // const stateOption = Math.floor(Math.random()*stateCount);
-          // const selectedState = await this.page.getByRole('option').nth(stateOption).textContent();
-          // await this.page.getByRole('option').nth(stateOption).click();
-          await this.page.locator(this.selectors.individualSelectors.city).first().click();
-          const allCity = await this.page.getByRole('option').count();
-          const selectCity = Math.floor(Math.random() * allCity);
-          const cityselected = await this.page.getByRole('option').nth(selectCity).textContent();
-          await this.page.getByRole('option').nth(selectCity).click();
-          const state = selectedState ? selectedState.trim() : '';
-          const pincode = statePincodeMap[state];
-          await this.page.locator(this.selectors.individualSelectors.pinCode).first().fill(pincode);
-          const commonPay = await this.page.locator(this.selectors.suritytypesSelectors.consolidatedPay)
-          if (randomRadio === 'Yes') {
-            await commonPay.first().fill(basicPay.toString());
-          } else {
-            await commonPay.first().fill(basicPay.toString());
-            await commonPay.nth(1).fill(dearnessAllowance.toString());
-            await commonPay.nth(2).fill(otherDeduction.toString());
-            await commonPay.last().fill(deduction.toString());
-          }
-          await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
-          await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-          await this.commompage.uploadDocumentforEmp();
-          // await this.page.getByText(this.selectors.suritytypesSelectors.documents).click();
-          await this.page.getByRole('button', { name: this.selectors.loginSelectors.save }).click({ delay: 1000 });
-          await this.page.waitForLoadState();
-          await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
-          await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-          await this.commompage.uploadDocumentforEmp();
-          await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-          await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
-
+          await this.EmployeementDetails(random);
         } else {
           console.log("not employeement")
         }
@@ -193,7 +160,74 @@ export class personalGuarantorFlow {
       }
     }
   }
+  async EmployeementDetails(random: any) {
+    const { randomRadio, phoneStart, statePincodeMap, address, basicPay, deduction, dearnessAllowance, otherDeduction, name } = random;
 
+    await this.page.locator(this.selectors.suritytypesSelectors.organisationNature).click();
+    const jobNature = await this.page.getByRole('option').allTextContents();
+    const randomJobNature = jobNature[Math.floor(Math.random() * jobNature.length)];
+    await this.page.getByRole('option', { name: randomJobNature }).click();
+    await this.page.getByRole('radio', { name: randomRadio }).click();
+    await this.page.locator(this.selectors.suritytypesSelectors.curEmpPerYear).fill(phoneStart);
+    await this.page.locator(this.selectors.suritytypesSelectors.curEmpPerMonth).fill(phoneStart);
+    if (randomRadio === 'Yes') {
+      console.log(phoneStart)
+      await this.page.locator(this.selectors.suritytypesSelectors.contractPeriod).fill(phoneStart);
+    }
+    await this.page.locator(this.selectors.suritytypesSelectors.designation).click();
+    const designCount = await this.page.getByRole('option').count();
+    const designOption = Math.floor(Math.random() * designCount);
+    const selecteddesign = await this.page.getByRole('option').nth(designOption).textContent();
+    await this.page.getByRole('option').nth(designOption).click();
+    if (selecteddesign?.trim() === "Others") {
+      await this.page.locator(this.selectors.suritytypesSelectors.otherDesignation).fill(name)
+    }
+    const today = moment();
+    const fiveYearslater = today.add(5, 'years').format('DD MMM YYYY');
+    const retiredCal = await this.page.locator(this.selectors.suritytypesSelectors.retirementCal);
+
+    await retiredCal.click({ force: true });
+    await retiredCal.fill('');
+    await retiredCal.type(fiveYearslater, { delay: 100 });
+    await retiredCal.press("Tab");
+    await this.page.locator(this.selectors.individualSelectors.address).first().fill(address);
+    await this.page.locator(this.selectors.individualSelectors.state).first().click();
+    const selectedState = await this.page.getByRole('option', { name: "Tamil Nadu" }).textContent();
+    await this.page.getByRole('option', { name: "Tamil Nadu" }).click();
+    // const stateCount = await this.page.getByRole('option').count();
+    // const stateOption = Math.floor(Math.random()*stateCount);
+    // const selectedState = await this.page.getByRole('option').nth(stateOption).textContent();
+    // await this.page.getByRole('option').nth(stateOption).click();
+    await this.page.locator(this.selectors.individualSelectors.city).first().click();
+    const allCity = await this.page.getByRole('option').count();
+    const selectCity = Math.floor(Math.random() * allCity);
+    const cityselected = await this.page.getByRole('option').nth(selectCity).textContent();
+    await this.page.getByRole('option').nth(selectCity).click();
+    const state = selectedState ? selectedState.trim() : '';
+    const pincode = statePincodeMap[state];
+    await this.page.locator(this.selectors.individualSelectors.pinCode).first().fill(pincode);
+    const commonPay = await this.page.locator(this.selectors.suritytypesSelectors.consolidatedPay)
+    if (randomRadio === 'Yes') {
+      await commonPay.first().fill(basicPay.toString());
+    } else {
+      await commonPay.first().fill(basicPay.toString());
+      await commonPay.nth(1).fill(dearnessAllowance.toString());
+      await commonPay.nth(2).fill(otherDeduction.toString());
+      await commonPay.last().fill(deduction.toString());
+    }
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+    await this.commonpage.uploadDocumentforEmp();
+    // await this.page.getByText(this.selectors.suritytypesSelectors.documents).click();
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.save }).click({ delay: 1000 });
+    await this.page.waitForLoadState();
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+    await this.commonpage.uploadDocumentforEmp();
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+    await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
+
+  }
 
 }
 

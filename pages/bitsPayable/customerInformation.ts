@@ -1,17 +1,13 @@
 import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
-import { personalGuarantorFlow } from "./personalGuarantor";
+import { PersonalGuarantorPage} from "./personalGuarantor";
 import { CommonPage } from "../common/common";
+
 import moment from "moment";
-export class customerInformationFlow {
-  private commonPage;
-  private customerInformation;
-  private personalGuarantor;
-  constructor(private page: Page, private selectors: Selectors) {
-    this.selectors.individualSelectors
-    this.commonPage = new CommonPage(page, selectors);
-    this.customerInformation = new customerInformationFlow(page, selectors);
-    this.personalGuarantor = new personalGuarantorFlow(page, selectors)
+export class CustomerInformationFlow {
+
+  constructor(private page: Page, private selectors: Selectors, private personalGuarantor: PersonalGuarantorPage, private commonpage: CommonPage) {
+
   }
   async uploadRequiredDocuments(data) {
     await this.navigateToSurities(data);
@@ -67,8 +63,8 @@ export class customerInformationFlow {
   }
   async requiredDocuments() {
     await this.page.getByRole('button', { name: this.selectors.requiredDocumentsSelectors.requiredDocumentButton }).click();
-    await this.commonPage.imageDelete();
-    await this.commonPage.uploadDocumentforEmp();
+    await this.commonpage.imageDelete();
+    await this.commonpage.uploadDocumentforEmp();
     await this.page.getByRole('button', { name: this.selectors.requiredDocumentsSelectors.submitDocuments }).click();
   }
   async makeAdjustment() {
@@ -90,16 +86,6 @@ export class customerInformationFlow {
       console.log("Make Adjustment Already Done");
     }
   }
-  async basicDetails(data: any, random: any) {
-    await this.navigateToSurities(data);
-    await this.page.locator(this.selectors.customerInformationSelectors.securityDetails).click();
-    const basicDetailsText = await this.page.locator(this.selectors.customerInformationSelectors.basicDetails).isVisible().catch(() => true);
-    if (basicDetailsText) {
-      await this.page.locator(this.selectors.customerInformationSelectors.tableSecuriyDetails).nth(0).locator(this.selectors.customerInformationSelectors.editimage).click();
-      await this.personalGuarantor.individualMemberGuarantor(random, false, true);
-    } else {
-      console.log("Basic Details Not Visible");
-    }
-  }
+
 
 }

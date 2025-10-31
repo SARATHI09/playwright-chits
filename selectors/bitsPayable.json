@@ -46,7 +46,7 @@
         "uploadAadhar":"Upload front side of your Aadhar",
         "panNumber":"//input[@formcontrolname='panNumber']",
         "maritalStatus":"//p-dropdown[@formcontrolname='maritalStatusId']",
-        "subscriberRelation":"//p-dropdown[@formcontrolname='gRelationId']",
+        "subscriberRelation":"//p-dropdown[@formcontrolname='relation']",
         "mobileNumber":"//input[@formcontrolname='mobileNumber']",
         "checkwhatsappNumber":"//p-checkbox[@formcontrolname='usePhoneNumber']",
         "whatsappNumber":"//input[@formcontrolname='whatsappNumber']",
@@ -58,7 +58,8 @@
         "pinCode":"//input[@formcontrolname='pincode']",
         "city":"//p-dropdown[@formcontrolname='city']",
         "checkPermenentAddress":"//p-checkbox[@formcontrolname='usePermanent']",
-        "addSecurity":"+ Add Security"
+        "addSecurity":"+ Add Security",
+        "addSourceofIncome":"//p[@class='add-income ng-star-inserted']"
     },
     "surityTypes":{
         "propertyText":"Property Evidence",

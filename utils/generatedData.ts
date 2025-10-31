@@ -23,8 +23,8 @@ export function generatedData() {
   const dearnessAllowance = Math.floor(basicPay * faker.number.float({ min: 0.1, max: 0.3 }));
   const deduction = faker.number.int({ min: 1000, max: 5000 });
   const otherDeduction = faker.number.int({ min: 500, max: deduction - 200 }); 
-  const accountNumber = faker.finance.accountNumber({ length: 12 });
-  const ifscCode = faker.finance.iban();
+  const accountNumber = faker.finance.accountNumber({ length: 9 });
+  const ifscCode = "SBIN0001707";
   const statePincodeMap: Record<string, string> = {
     "Andhra Pradesh": "520001",
     "Telangana": "500001",

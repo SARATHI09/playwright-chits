@@ -6,8 +6,10 @@ export class CommonPage {
 
     loginSelectors;
     constructor(private page: Page, private selectors: Selectors) {
-        this.loginSelectors = this.selectors.loginSelectors;
+        this.loginSelectors = this.selectors.loginSelectors
+
     }
+
     async homePageNavigation() {
         await this.page.getByPlaceholder(this.selectors.homePageSelectors.homeSearch).fill(this.selectors.homePageSelectors.inSurities);
     }
