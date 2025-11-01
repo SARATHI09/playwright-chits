@@ -53,5 +53,17 @@ export class CommonPage {
         const filePath = "fixtures/uploadFile/kartick suresh adhar.png";
         await this.page.setInputFiles(this.selectors.chitPledgeSelectors.fileInput, filePath);
     }
+    async saveAsDraft() {
+     await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
+    }
+    async saveandNext(){
+     await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+    }
+    async yesConfirmButton(){
+     await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
+    }
+    async saveButton(){
+     await this.page.getByRole('button', { name: this.selectors.loginSelectors.save }).click({ delay: 1000 });
+    }
 
 }

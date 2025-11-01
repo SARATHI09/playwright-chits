@@ -58,6 +58,7 @@
         "pinCode":"//input[@formcontrolname='pincode']",
         "city":"//p-dropdown[@formcontrolname='city']",
         "checkPermenentAddress":"//p-checkbox[@formcontrolname='usePermanent']",
+        "checkbox":"//checkicon[@data-pc-section='icon']",
         "addSecurity":"+ Add Security",
         "addSourceofIncome":"//p[@class='add-income ng-star-inserted']"
     },

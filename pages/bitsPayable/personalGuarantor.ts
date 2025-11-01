@@ -1,7 +1,6 @@
 
 import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
-import { count } from "console";
 import moment from 'moment';
 import { CommonPage } from "../common/common";
 import { CustomerInformationFlow } from "./customerInformation";
@@ -58,29 +57,12 @@ export class PersonalGuarantorPage {
     }
 
     await this.page.locator(this.selectors.individualSelectors.mobileNumber).fill(mobile);
-    const ischeckedWhatsappNumber = await this.page.locator(this.selectors.individualSelectors.checkwhatsappNumber).evaluate((el) => el.classList.contains('p-checkbox-checked')).catch(() => false);
-    console.log(ischeckedWhatsappNumber);
-    if (ischeckedWhatsappNumber) {
-       console.log("WhatsApp number is NOT selected, clicking checkbox.");
-      await this.page
-        .locator(this.selectors.individualSelectors.checkwhatsappNumber)
-        .click();
-    } else {
-      console.log("WhatsApp number is already selected, not clicking.");
-     
-    }
-    // expect(this.page.locator(this.selectors.individualSelectors.whatsappNumber)).toHaveValue(mobile);
+    await this.checkBoxforWhatsappAdress(mobile);
     await this.page.locator(this.selectors.individualSelectors.communicationAddress).click();
     const addressOptions = await this.page.getByRole('option').allTextContents();
     const selectAddressOptions = addressOptions[Math.floor(Math.random() * (addressOptions.length))];
     await this.page.getByRole('option', { name: selectAddressOptions }).click();
-    await this.page.locator(this.selectors.individualSelectors.languagePreferred).click();
-    const languageOptions = await this.page.getByRole('option').allTextContents();
-    const multipleLanguage = languageOptions.sort(() => 0.5 - Math.random()).slice(0, 3);
-    console.log(multipleLanguage)
-    for (const selectLanguage of multipleLanguage) {
-      await this.page.getByRole('option', { name: selectLanguage }).click();
-    }
+    await this.languagesPreferredSelection();
     await this.page.locator(this.selectors.individualSelectors.name).first().fill(name);
     await this.page.locator(this.selectors.individualSelectors.address).first().fill(address);
     await this.page.locator(this.selectors.individualSelectors.state).first().click();
@@ -104,17 +86,7 @@ export class PersonalGuarantorPage {
       await this.page.locator(this.selectors.homePageSelectors.confirmAccountNumber).fill(accountNumber);
       await this.page.locator(this.selectors.homePageSelectors.ifscCode).fill(ifscCode);
     }
-    const isPermanentAddressChecked = await this.page
-      .locator(this.selectors.individualSelectors.checkPermenentAddress)
-      .evaluate((el) => el.classList.contains('p-checkbox-checked')).catch(() => false);
-    console.log(isPermanentAddressChecked);
-
-    if (isPermanentAddressChecked) {
-      console.log("Permanent Address is already selected, not clicking.");
-    } else {
-      console.log("Permanent Address is NOT selected, clicking checkbox.");
-      await this.page.locator(this.selectors.individualSelectors.checkPermenentAddress).click();
-    }
+    await this.checkBoxSelectionforPresentAddress();
     await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
     await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
     if (surity) {
@@ -132,33 +104,34 @@ export class PersonalGuarantorPage {
       }
     } else {
       console.log("No Add Source of Income Button")
-    }
-    await this.page.getByRole('button', { name: this.selectors.individualSelectors.addSecurity }).click();
-    const isSourceIncomeVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).isVisible().catch(() => true);
-    if (isSourceIncomeVisible) {
-      await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).click();
-      await this.page.locator(this.selectors.suritytypesSelectors.closeicon).click();
-      const isaddsourceincome = await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).isVisible().catch(() => true);
-      if (isaddsourceincome) {
-        await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).click();
-        const isEmployementDetails = await this.page.getByText(this.selectors.suritytypesSelectors.employementDetailsText).isVisible().catch(() => true);
-        if (isEmployementDetails) {
-          await this.EmployeementDetails(random);
-        } else {
-          console.log("not employeement")
+      await this.page.getByRole('button', { name: this.selectors.individualSelectors.addSecurity }).click();
+      const isSourceIncomeVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).isVisible().catch(() => true);
+      if (isSourceIncomeVisible) {
+        await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.sourceIncomeText).click();
+        await this.page.locator(this.selectors.suritytypesSelectors.closeicon).click();
+        const isaddsourceincome = await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).isVisible().catch(() => true);
+        if (isaddsourceincome) {
+          await this.page.getByText(this.selectors.suritytypesSelectors.addSourceofIncome).click();
+          const isEmployementDetails = await this.page.getByText(this.selectors.suritytypesSelectors.employementDetailsText).isVisible().catch(() => true);
+          if (isEmployementDetails) {
+            await this.EmployeementDetails(random);
+          } else {
+            console.log("not employeement")
+          }
+        } else if (isaddsourceincome) {
+          console.log("isaddsourceincome notVisible")
         }
-      } else if (isaddsourceincome) {
-        console.log("isaddsourceincome notVisible")
-      }
-    } else {
-      console.log("SourceIncome is Not Available")
-      const isPropertyEvidenceVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.propertyText).isVisible().catch(() => true);
-      if (isPropertyEvidenceVisible) {
-        console.log("Property Evidence is Availabe")
       } else {
-        console.log("Property Evidence is Not Available")
+        console.log("SourceIncome is Not Available")
+        const isPropertyEvidenceVisible = await this.page.getByRole('dialog').getByText(this.selectors.suritytypesSelectors.propertyText).isVisible().catch(() => true);
+        if (isPropertyEvidenceVisible) {
+          console.log("Property Evidence is Availabe")
+        } else {
+          console.log("Property Evidence is Not Available")
+        }
       }
     }
+
   }
   async EmployeementDetails(random: any) {
     const { randomRadio, phoneStart, statePincodeMap, address, basicPay, deduction, dearnessAllowance, otherDeduction, name } = random;
@@ -180,7 +153,10 @@ export class PersonalGuarantorPage {
     const selecteddesign = await this.page.getByRole('option').nth(designOption).textContent();
     await this.page.getByRole('option').nth(designOption).click();
     if (selecteddesign?.trim() === "Others") {
-      await this.page.locator(this.selectors.suritytypesSelectors.otherDesignation).fill(name)
+      const isvisibleOtherDesignation = await this.page.locator(this.selectors.suritytypesSelectors.otherDesignation).isVisible().catch(() => true);
+      if (isvisibleOtherDesignation) {
+        await this.page.locator(this.selectors.suritytypesSelectors.otherDesignation).fill(name);
+      }
     }
     const today = moment();
     const fiveYearslater = today.add(5, 'years').format('DD MMM YYYY');
@@ -215,24 +191,65 @@ export class PersonalGuarantorPage {
       await commonPay.nth(2).fill(otherDeduction.toString());
       await commonPay.last().fill(deduction.toString());
     }
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+    await this.commonpage.saveAsDraft();
+    await this.commonpage.saveandNext();
     await this.commonpage.uploadDocumentforEmp();
     // await this.page.getByText(this.selectors.suritytypesSelectors.documents).click();
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.save }).click({ delay: 1000 });
+    await this.commonpage.saveButton();
     await this.page.waitForLoadState();
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-    await this.commonpage.uploadDocumentforEmp();
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
-    await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
-
+    await this.commonpage.yesConfirmButton();
+    const isvisiblesave = await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).isVisible().catch(() => true);
+    if (isvisiblesave) {
+      await this.commonpage.saveandNext();
+      await this.commonpage.uploadDocumentforEmp();
+      await this.commonpage.saveandNext();
+      await this.commonpage.yesConfirmButton();
+    }
   }
 
+
+
+
+
+
+
+
+
+  //fields
+  async checkBoxSelectionforPresentAddress() {
+    const checkbox = this.page.locator(this.selectors.individualSelectors.checkPermenentAddress);
+    const isChecked = await checkbox.locator(this.selectors.individualSelectors.checkbox).count();
+    console.log("Permanent Address checkbox checked icon count:", isChecked);
+    if (isChecked > 0) {
+      console.log("Permanent Address is already selected, not clicking.");
+    } else {
+      console.log("Permanent Address is NOT selected, clicking checkbox.");
+      await checkbox.click({ force: true });
+      console.log("Checkbox clicked successfully.");
+    }
+  }
+  async checkBoxforWhatsappAdress(value: any) {
+    const checkbox = await this.page.locator(this.selectors.individualSelectors.checkwhatsappNumber);
+    const ischeckedWhatsappNumber = await checkbox.locator(this.selectors.individualSelectors.checkbox).count();
+    console.log(ischeckedWhatsappNumber);
+    if (ischeckedWhatsappNumber > 0) {
+      console.log("WhatsApp number is already selected, not clicking.");
+    } else {
+      console.log("WhatsApp number is NOT selected, clicking checkbox.");
+      await checkbox.click();
+    }
+    // expect(this.page.locator(this.selectors.individualSelectors.whatsappNumber)).toHaveValue(value);
+  }
+  async languagesPreferredSelection() {
+    await this.page.locator(this.selectors.individualSelectors.languagePreferred).click();
+    const languageOptions = await this.page.getByRole('option').allTextContents();
+    const multipleLanguage = languageOptions.sort(() => 0.5 - Math.random()).slice(0, 2);
+    console.log(multipleLanguage)
+    for (const selectLanguage of multipleLanguage) {
+      await this.page.getByRole('option', { name: selectLanguage }).click();
+    }
+  }
+
+
 }
-
-
-
-
-
 
