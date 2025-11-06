@@ -53,17 +53,54 @@ export class CommonPage {
         const filePath = "fixtures/uploadFile/kartick suresh adhar.png";
         await this.page.setInputFiles(this.selectors.chitPledgeSelectors.fileInput, filePath);
     }
+    async submitButton() {
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.submit }).click();
+
+    }
     async saveAsDraft() {
-     await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.saveDraft }).click();
     }
-    async saveandNext(){
-     await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
+    async saveandNext() {
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).click();
     }
-    async yesConfirmButton(){
-     await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
+    async yesConfirmButton() {
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click({ force: true });
     }
-    async saveButton(){
-     await this.page.getByRole('button', { name: this.selectors.loginSelectors.save }).click({ delay: 1000 });
+    async saveButton() {
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.save }).click({ delay: 1000 });
+    }
+    async isVisibleSaveandNextButton() {
+        await this.page.getByRole('button', { name: this.selectors.loginSelectors.savenext }).isVisible().catch(() => true);
+    }
+    async basicPay(basicPay: any) {
+        await this.page.locator(this.selectors.suritytypesSelectors.consolidatedPay).first().fill(basicPay.toString());
+    }
+    async dearanceAllowance(dearnessAllowance: any) {
+        await this.page.locator(this.selectors.suritytypesSelectors.consolidatedPay).nth(1).fill(dearnessAllowance.toString());
+    }
+    async othersDeductions(otherDeduction: any) {
+        await this.page.locator(this.selectors.suritytypesSelectors.consolidatedPay).nth(2).fill(otherDeduction.toString());
+    }
+    async deductions(deduction: any) {
+        await this.page.locator(this.selectors.suritytypesSelectors.consolidatedPay).last().fill(deduction.toString());
+    }
+    async citySelection() {
+        await this.page.locator(this.selectors.individualSelectors.city).first().click();
+        const cityselected = await this.dropdownSelectionWithCount();
+        return cityselected;
+    }
+    async dropdownSelectionWithLength() {
+        const allTextContents = await this.page.getByRole('option').allTextContents();
+        const randomText = allTextContents[Math.floor(Math.random() * allTextContents.length)];
+        await this.page.getByRole('option', { name: randomText }).click();
+        return randomText;
+    }
+    async dropdownSelectionWithCount() {
+        const count = await this.page.getByRole('option').count();
+        const randomcount = Math.floor(Math.random() * count);
+        const randomtext = await this.page.getByRole('option').nth(randomcount).textContent();
+        await this.page.getByRole('option').nth(randomcount).click();
+        return randomtext;
     }
 
 }

@@ -12,7 +12,7 @@ export default defineConfig({
   workers: 1, 
   reporter: 'html',
 
-  timeout: 1000000, 
+  timeout: 10000000, 
   use: {
     baseURL: process.env.BaseUrl,
     

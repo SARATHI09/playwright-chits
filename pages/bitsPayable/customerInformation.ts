@@ -3,7 +3,6 @@ import { Selectors } from "../../selectors/index";
 import { PersonalGuarantorPage} from "./personalGuarantor";
 import { CommonPage } from "../common/common";
 
-import moment from "moment";
 export class CustomerInformationFlow {
 
   constructor(private page: Page, private selectors: Selectors, private personalGuarantor: PersonalGuarantorPage, private commonpage: CommonPage) {

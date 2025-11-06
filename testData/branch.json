@@ -1,91 +1,352 @@
-
 {
-  "branches":{
-  "an":{ "branchCode": "AN", "branchName": "ANNANAGAR" }, 
-  "ak": { "branchCode": "AK", "branchName": "ANAKAPALLY" },
-  "am": { "branchCode": "AM", "branchName": "AMALAPURAM" },
-  "ap": { "branchCode": "AP", "branchName": "ANANTHAPUR" },
-  "b": { "branchCode": "B", "branchName": "VIJAYAWADA" },
-  "bv": { "branchCode": "BV", "branchName": "BHIMAVARAM" },
-  "cp": { "branchCode": "CP", "branchName": "KADAPA" },
-  "cr": { "branchCode": "CR", "branchName": "CHIRALA" },
-  "ct": { "branchCode": "CT", "branchName": "CHITTOOR" },
-  "e": { "branchCode": "E", "branchName": "ELURU" },
-  "g": { "branchCode": "G", "branchName": "GUNTUR" },
-  "gd": { "branchCode": "GD", "branchName": "GUDIVADA" },
-  "gt": { "branchCode": "GT", "branchName": "ARUNDALPET" },
-  "j": { "branchCode": "J", "branchName": "TIRUPATHI" },
-  "k": { "branchCode": "K", "branchName": "KAKINADA" },
-  "kp": { "branchCode": "KP", "branchName": "KURMANNAPALEM" },
-  "mm": { "branchCode": "MM", "branchName": "MACHILIPATNAM" },
-  "mt": { "branchCode": "MT", "branchName": "MANDAPETA" },
-  "mv": { "branchCode": "MV", "branchName": "M V P COLONY" },
-  "mw": { "branchCode": "MW", "branchName": "MADHURAWADA" },
-  "n": { "branchCode": "N", "branchName": "NELLORE" },
-  "nt": { "branchCode": "NT", "branchName": "NARSARAOPET" },
-  "nv": { "branchCode": "NV", "branchName": "VEDAYAPALEM" },
-  "og": { "branchCode": "OG", "branchName": "ONGOLE" },
-  "p": { "branchCode": "P", "branchName": "LABBIPET" },
-  "pt": { "branchCode": "PT", "branchName": "PRODDATUR" },
-  "q": { "branchCode": "Q", "branchName": "KURNOOL" },
-  "r": { "branchCode": "R", "branchName": "RAJAMAHENDRAVARAM" },
-  "sk": { "branchCode": "SK", "branchName": "SRIKAKULAM" },
-  "sm": { "branchCode": "SM", "branchName": "SAMALKOT" },
-  "sp": { "branchCode": "SP", "branchName": "SEETHAMPET" },
-  "tl": { "branchCode": "TL", "branchName": "TENALI" },
-  "tu": { "branchCode": "TU", "branchName": "TANUKU" },
-  "u": { "branchCode": "U", "branchName": "GAJUWAKA" },
-  "v": { "branchCode": "V", "branchName": "VISAKHAPATNAM" },
-  "vj": { "branchCode": "VJ", "branchName": "VIJAYAWADA-I TN" },
-  "vn": { "branchCode": "VN", "branchName": "VIZIANAGARAM" },
-  "vp": { "branchCode": "VP", "branchName": "NAD KOTHA ROAD" },
-  "az": { "branchCode": "AZ", "branchName": "AP REGIONAL OFFICE" },
-  "rp": { "branchCode": "RP", "branchName": "R C PURAM" },
-  "wb": { "branchCode": "WB", "branchName": "WEB SITE" },
-  "a": { "branchCode": "A", "branchName": "AMEERPET" },
-  "ab": { "branchCode": "AB", "branchName": "ADILABAD" },
-  "as": { "branchCode": "AS", "branchName": "A S RAO NAGAR" },
-  "br": { "branchCode": "BR", "branchName": "BALANAGAR" },
-  "c": { "branchCode": "C", "branchName": "CHIKKADAPALLI" },
-  "d": { "branchCode": "D", "branchName": "DILSUKHNAGAR" },
-  "f": { "branchCode": "F", "branchName": "KARIMNAGAR" },
-  "h": { "branchCode": "H", "branchName": "HYDERABAD" },
-  "hk": { "branchCode": "HK", "branchName": "HANUMAKONDA" },
-  "hn": { "branchCode": "HN", "branchName": "HIMAYATNAGAR" },
-  "ht": { "branchCode": "HT", "branchName": "MADHAPUR" },
-  "jl": { "branchCode": "JL", "branchName": "JAGTIAL" },
-  "ky": { "branchCode": "KY", "branchName": "KOMPALLY" },
-  "l": { "branchCode": "L", "branchName": "LAKDI-KA-PUL" },
-  "m": { "branchCode": "M", "branchName": "KHAMMAM" },
-  "mg": { "branchCode": "MG", "branchName": "MIRYALAGUDA" },
-  "mn": { "branchCode": "MN", "branchName": "MAHABOOBNAGAR" },
-  "mp": { "branchCode": "MP", "branchName": "MEHDIPATNAM" },
-  "mr": { "branchCode": "MR", "branchName": "MANCHERIAL" },
-  "my": { "branchCode": "MY", "branchName": "MIYAPUR" },
-  "nb": { "branchCode": "NB", "branchName": "NIZAMABAD" },
-  "ng": { "branchCode": "NG", "branchName": "NALGONDA" },
-  "pg": { "branchCode": "PG", "branchName": "PUNJAGUTTA" },
-  "rg": { "branchCode": "RG", "branchName": "RAMAGUNDAM" },
-  "s": { "branchCode": "S", "branchName": "SECUNDERABAD" },
-  "sd": { "branchCode": "SD", "branchName": "SIDDIPET" },
-  "sn": { "branchCode": "SN", "branchName": "SANTOSHNAGAR" },
-  "sr": { "branchCode": "SR", "branchName": "SANGAREDDY" },
-  "su": { "branchCode": "SU", "branchName": "SURYAPET" },
-  "t": { "branchCode": "T", "branchName": "KOTHI" },
-  "tg": { "branchCode": "TG", "branchName": "TRIMULGHERRY" },
-  "tk": { "branchCode": "TK", "branchName": "TARNAKA" },
-  "up": { "branchCode": "UP", "branchName": "UPPAL" },
-  "vm": { "branchCode": "VM", "branchName": "VANASTHALIPURAM" },
-  "w": { "branchCode": "W", "branchName": "WARANGAL" },
-  "x": { "branchCode": "X", "branchName": "KOTHAGUDEM" },
-  "y": { "branchCode": "Y", "branchName": "KUKATPALLY" },
-  "gb": { "branchCode": "GB", "branchName": "GACHIBOWLI" },
-  "hm": { "branchCode": "HM", "branchName": "HASTHINAPURAM" },
-  "sb": { "branchCode": "SB", "branchName": "SHAMSHABAD" },
-  "wp": { "branchCode": "WP", "branchName": "WANAPARTHY" },
-  "z": { "branchCode": "Z", "branchName": "CORPORATE OFFICE" },
-  "z9": { "branchCode": "Z9", "branchName": "CO OPERATIONS" },
-  "hr": { "branchCode": "HR", "branchName": "HOSUR" },
-  "bg": { "branchCode": "BG", "branchName": "BANGALORE" }
-}
+  "branches": {
+    "kr": {
+      "branchCode": "KR",
+      "branchName": "KARUR"
+    },
+    "an": {
+      "branchCode": "AN",
+      "branchName": "ANNANAGAR"
+    },
+    "ak": {
+      "branchCode": "AK",
+      "branchName": "ANAKAPALLY"
+    },
+    "am": {
+      "branchCode": "AM",
+      "branchName": "AMALAPURAM"
+    },
+    "ap": {
+      "branchCode": "AP",
+      "branchName": "ANANTHAPUR"
+    },
+    "b": {
+      "branchCode": "B",
+      "branchName": "VIJAYAWADA"
+    },
+    "bv": {
+      "branchCode": "BV",
+      "branchName": "BHIMAVARAM"
+    },
+    "cp": {
+      "branchCode": "CP",
+      "branchName": "KADAPA"
+    },
+    "cr": {
+      "branchCode": "CR",
+      "branchName": "CHIRALA"
+    },
+    "ct": {
+      "branchCode": "CT",
+      "branchName": "CHITTOOR"
+    },
+    "e": {
+      "branchCode": "E",
+      "branchName": "ELURU"
+    },
+    "g": {
+      "branchCode": "G",
+      "branchName": "GUNTUR"
+    },
+    "gd": {
+      "branchCode": "GD",
+      "branchName": "GUDIVADA"
+    },
+    "gt": {
+      "branchCode": "GT",
+      "branchName": "ARUNDALPET"
+    },
+    "j": {
+      "branchCode": "J",
+      "branchName": "TIRUPATHI"
+    },
+    "k": {
+      "branchCode": "K",
+      "branchName": "KAKINADA"
+    },
+    "kp": {
+      "branchCode": "KP",
+      "branchName": "KURMANNAPALEM"
+    },
+    "mm": {
+      "branchCode": "MM",
+      "branchName": "MACHILIPATNAM"
+    },
+    "mt": {
+      "branchCode": "MT",
+      "branchName": "MANDAPETA"
+    },
+    "mv": {
+      "branchCode": "MV",
+      "branchName": "M V P COLONY"
+    },
+    "mw": {
+      "branchCode": "MW",
+      "branchName": "MADHURAWADA"
+    },
+    "n": {
+      "branchCode": "N",
+      "branchName": "NELLORE"
+    },
+    "nt": {
+      "branchCode": "NT",
+      "branchName": "NARSARAOPET"
+    },
+    "nv": {
+      "branchCode": "NV",
+      "branchName": "VEDAYAPALEM"
+    },
+    "og": {
+      "branchCode": "OG",
+      "branchName": "ONGOLE"
+    },
+    "p": {
+      "branchCode": "P",
+      "branchName": "LABBIPET"
+    },
+    "pt": {
+      "branchCode": "PT",
+      "branchName": "PRODDATUR"
+    },
+    "q": {
+      "branchCode": "Q",
+      "branchName": "KURNOOL"
+    },
+    "r": {
+      "branchCode": "R",
+      "branchName": "RAJAMAHENDRAVARAM"
+    },
+    "sk": {
+      "branchCode": "SK",
+      "branchName": "SRIKAKULAM"
+    },
+    "sm": {
+      "branchCode": "SM",
+      "branchName": "SAMALKOT"
+    },
+    "sp": {
+      "branchCode": "SP",
+      "branchName": "SEETHAMPET"
+    },
+    "tl": {
+      "branchCode": "TL",
+      "branchName": "TENALI"
+    },
+    "tu": {
+      "branchCode": "TU",
+      "branchName": "TANUKU"
+    },
+    "u": {
+      "branchCode": "U",
+      "branchName": "GAJUWAKA"
+    },
+    "v": {
+      "branchCode": "V",
+      "branchName": "VISAKHAPATNAM"
+    },
+    "vj": {
+      "branchCode": "VJ",
+      "branchName": "VIJAYAWADA-I TN"
+    },
+    "vn": {
+      "branchCode": "VN",
+      "branchName": "VIZIANAGARAM"
+    },
+    "vp": {
+      "branchCode": "VP",
+      "branchName": "NAD KOTHA ROAD"
+    },
+    "az": {
+      "branchCode": "AZ",
+      "branchName": "AP REGIONAL OFFICE"
+    },
+    "rp": {
+      "branchCode": "RP",
+      "branchName": "R C PURAM"
+    },
+    "wb": {
+      "branchCode": "WB",
+      "branchName": "WEB SITE"
+    },
+    "a": {
+      "branchCode": "A",
+      "branchName": "AMEERPET"
+    },
+    "ab": {
+      "branchCode": "AB",
+      "branchName": "ADILABAD"
+    },
+    "as": {
+      "branchCode": "AS",
+      "branchName": "A S RAO NAGAR"
+    },
+    "br": {
+      "branchCode": "BR",
+      "branchName": "BALANAGAR"
+    },
+    "c": {
+      "branchCode": "C",
+      "branchName": "CHIKKADAPALLI"
+    },
+    "d": {
+      "branchCode": "D",
+      "branchName": "DILSUKHNAGAR"
+    },
+    "f": {
+      "branchCode": "F",
+      "branchName": "KARIMNAGAR"
+    },
+    "h": {
+      "branchCode": "H",
+      "branchName": "HYDERABAD"
+    },
+    "hk": {
+      "branchCode": "HK",
+      "branchName": "HANUMAKONDA"
+    },
+    "hn": {
+      "branchCode": "HN",
+      "branchName": "HIMAYATNAGAR"
+    },
+    "ht": {
+      "branchCode": "HT",
+      "branchName": "MADHAPUR"
+    },
+    "jl": {
+      "branchCode": "JL",
+      "branchName": "JAGTIAL"
+    },
+    "ky": {
+      "branchCode": "KY",
+      "branchName": "KOMPALLY"
+    },
+    "l": {
+      "branchCode": "L",
+      "branchName": "LAKDI-KA-PUL"
+    },
+    "m": {
+      "branchCode": "M",
+      "branchName": "KHAMMAM"
+    },
+    "mg": {
+      "branchCode": "MG",
+      "branchName": "MIRYALAGUDA"
+    },
+    "mn": {
+      "branchCode": "MN",
+      "branchName": "MAHABOOBNAGAR"
+    },
+    "mp": {
+      "branchCode": "MP",
+      "branchName": "MEHDIPATNAM"
+    },
+    "mr": {
+      "branchCode": "MR",
+      "branchName": "MANCHERIAL"
+    },
+    "my": {
+      "branchCode": "MY",
+      "branchName": "MIYAPUR"
+    },
+    "nb": {
+      "branchCode": "NB",
+      "branchName": "NIZAMABAD"
+    },
+    "ng": {
+      "branchCode": "NG",
+      "branchName": "NALGONDA"
+    },
+    "pg": {
+      "branchCode": "PG",
+      "branchName": "PUNJAGUTTA"
+    },
+    "rg": {
+      "branchCode": "RG",
+      "branchName": "RAMAGUNDAM"
+    },
+    "s": {
+      "branchCode": "S",
+      "branchName": "SECUNDERABAD"
+    },
+    "sd": {
+      "branchCode": "SD",
+      "branchName": "SIDDIPET"
+    },
+    "sn": {
+      "branchCode": "SN",
+      "branchName": "SANTOSHNAGAR"
+    },
+    "sr": {
+      "branchCode": "SR",
+      "branchName": "SANGAREDDY"
+    },
+    "su": {
+      "branchCode": "SU",
+      "branchName": "SURYAPET"
+    },
+    "t": {
+      "branchCode": "T",
+      "branchName": "KOTHI"
+    },
+    "tg": {
+      "branchCode": "TG",
+      "branchName": "TRIMULGHERRY"
+    },
+    "tk": {
+      "branchCode": "TK",
+      "branchName": "TARNAKA"
+    },
+    "up": {
+      "branchCode": "UP",
+      "branchName": "UPPAL"
+    },
+    "vm": {
+      "branchCode": "VM",
+      "branchName": "VANASTHALIPURAM"
+    },
+    "w": {
+      "branchCode": "W",
+      "branchName": "WARANGAL"
+    },
+    "x": {
+      "branchCode": "X",
+      "branchName": "KOTHAGUDEM"
+    },
+    "y": {
+      "branchCode": "Y",
+      "branchName": "KUKATPALLY"
+    },
+    "gb": {
+      "branchCode": "GB",
+      "branchName": "GACHIBOWLI"
+    },
+    "hm": {
+      "branchCode": "HM",
+      "branchName": "HASTHINAPURAM"
+    },
+    "sb": {
+      "branchCode": "SB",
+      "branchName": "SHAMSHABAD"
+    },
+    "wp": {
+      "branchCode": "WP",
+      "branchName": "WANAPARTHY"
+    },
+    "z": {
+      "branchCode": "Z",
+      "branchName": "CORPORATE OFFICE"
+    },
+    "z9": {
+      "branchCode": "Z9",
+      "branchName": "CO OPERATIONS"
+    },
+    "hr": {
+      "branchCode": "HR",
+      "branchName": "HOSUR"
+    },
+    "bg": {
+      "branchCode": "BG",
+      "branchName": "BANGALORE"
+    }
+  }
 }
