@@ -1,12 +1,11 @@
 import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
-import { PersonalGuarantorPage} from "./personalGuarantor";
+import { PersonalGuarantorPage } from "./personalGuarantor";
 import { CommonPage } from "../common/common";
+import { SuritiesPage } from "./surities";
+export class CustomerInformationPage {
 
-export class CustomerInformationFlow {
-
-  constructor(private page: Page, private selectors: Selectors, private personalGuarantor: PersonalGuarantorPage, private commonpage: CommonPage) {
-
+  constructor(private page: Page, private selectors: Selectors, private commonpage: CommonPage, private suritiespage: SuritiesPage) {
   }
   async uploadRequiredDocuments(data) {
     await this.navigateToSurities(data);
@@ -61,7 +60,7 @@ export class CustomerInformationFlow {
     }
   }
   async requiredDocuments() {
-    await this.page.getByRole('button', { name: this.selectors.requiredDocumentsSelectors.requiredDocumentButton }).click();
+    await this.suritiespage.requiredDocumentButtom();
     await this.commonpage.imageDelete();
     await this.commonpage.uploadDocumentforEmp();
     await this.page.getByRole('button', { name: this.selectors.requiredDocumentsSelectors.submitDocuments }).click();
@@ -80,7 +79,6 @@ export class CustomerInformationFlow {
       }
       await this.page.locator(this.selectors.loginSelectors.button).getByText(this.selectors.loginSelectors.submit).click();
       await this.page.getByRole('button', { name: this.selectors.loginSelectors.logOutYes }).click();
-
     } else {
       console.log("Make Adjustment Already Done");
     }

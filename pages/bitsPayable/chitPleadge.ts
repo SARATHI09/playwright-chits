@@ -1,11 +1,11 @@
 import { Page, expect } from "@playwright/test";
 import { Selectors } from "../../selectors/index";
 import { PersonalGuarantorPage} from "../bitsPayable/personalGuarantor";
-import { CustomerInformationFlow } from "./customerInformation";
+import { CustomerInformationPage } from "./customerInformation";
 import { CommonPage} from "../common/common";
 
 export class ChitPledgePage {
-  constructor(private page: Page, private selectors: Selectors,private personalGuarantor: PersonalGuarantorPage,private commonpage: CommonPage,private customerInformation: CustomerInformationFlow) {
+  constructor(private page: Page, private selectors: Selectors,private personalGuarantor: PersonalGuarantorPage,private commonpage: CommonPage,private customerInformation: CustomerInformationPage) {
     this.selectors.loginSelectors
     this.selectors.homePageSelectors
   }
